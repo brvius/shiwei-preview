@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#123f35"><title>拾味小馆 · 排号预约</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#123f35"><title>拾味小馆 · 在线排号</title>
 <style>
 *{box-sizing:border-box}
 :root{--green:#144b3f;--paper:#f7f5ef;--orange:#ab4926;color:#223a32;background:#e6ede7;font:16px/1.5 system-ui,'PingFang SC',sans-serif}
@@ -7,7 +7,7 @@ body{margin:0;background:radial-gradient(ellipse at top,#f9f5e9,transparent 70%)
 main{max-width:540px;margin:auto;background:var(--paper);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 header{height:clamp(155px,39vw,196px);position:relative;overflow:hidden;background:linear-gradient(120deg,#103c33,#225746);color:white;padding:clamp(22px,6vw,36px) 5%}
 header svg{position:absolute;right:-1%;bottom:0;width:51%;max-height:100%;pointer-events:none}
-.brand,.row,nav,.counter,.actions{display:flex;align-items:center;gap:10px}
+.brand,.row,.counter{display:flex;align-items:center;gap:10px}
 .seal{font:700 14px/1.08 serif;border:1px solid #f8d391;color:#f8d391;padding:3px;border-radius:5px;transform:rotate(-5deg)}
 h1{font:700 clamp(25px,7vw,35px) 'Songti SC',serif;letter-spacing:.07em;margin:0}
 header p{font-size:14px;margin:10px 0;color:#fff3d6}
@@ -16,11 +16,7 @@ header p{font-size:14px;margin:10px 0;color:#fff3d6}
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;background:#f0f3ef;min-height:44px;padding:8px;touch-action:manipulation}
 button:disabled{opacity:.48;cursor:default}
 button:active:not(:disabled){filter:brightness(.9)}
-nav{padding:6px 4%;margin-bottom:6px}
-nav button{flex:1;position:relative;background:none;color:#64746c;white-space:nowrap;padding:12px 0}
-nav [aria-pressed=true]{color:var(--green);font-weight:bold}
-nav [aria-pressed=true]:after{content:'';position:absolute;bottom:2px;left:calc(50% - 14px);width:28px;height:3px;border-radius:3px;background:#b35431}
-section{background:white;margin:0 4%;border-radius:20px;padding:5%;box-shadow:0 4px 18px #27443308}
+section{background:white;margin:14px 4% 0;border-radius:20px;padding:5%;box-shadow:0 4px 18px #27443308}
 .row{justify-content:space-between}
 h2{font-size:18px;margin:0}
 .counter button{width:44px;font-size:22px;padding:0}
@@ -31,30 +27,29 @@ small,.label,footer,.hint{color:#65736a;font-size:14px}
 small{display:block;font-size:13px;font-weight:400}
 .label{margin:9px 0 0;padding-bottom:4px}
 .chosen{background:#fff3e1;box-shadow:inset 0 0 0 1.5px #d59a5e;color:#90401e;font-weight:650}
-.primary,.wide,.entry,.alert{width:100%;margin-top:14px}
+.primary,.wide{width:100%;margin-top:14px}
 .primary{background:var(--green);color:white;font-weight:bold;min-height:52px;font-size:17px}
 .hint{text-align:center;margin:14px 0 0}
 footer{text-align:center;line-height:1.8;font-size:13px;padding:20px}
-.dates{display:flex;gap:8px;overflow:auto;padding-bottom:5px}
-.dates button{flex:0 0 62px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.grid button,.dates button{font-size:14px;padding:7px 0}
-h3{font-size:16px;margin:16px 0 9px}
-.ticket{text-align:center;padding:12px 0 5px}
 .big{font-size:48px;color:var(--green);font-weight:bold;letter-spacing:.04em}
-.detail{padding:14px 0;margin-top:14px;border-top:1px dashed #cbd5cd;color:var(--orange)}
-.entry{text-align:left;padding:16px}.entry span{float:right;color:var(--green)}
-.alert{background:#fff0da;color:#84421e;margin:0 0 16px}
-.actions button{flex:1;font-size:14px}
-#toast:not(:empty){position:fixed;left:50%;bottom:12%;transform:translateX(-50%);max-width:94%;width:max-content;background:#122e28;color:white;padding:12px 16px;border-radius:12px}
 @media(min-width:600px){body{padding:28px 0}main{min-height:0;border-radius:24px;overflow:hidden;box-shadow:0 16px 64px #1a42331a}}
 @media(max-width:360px){.line{font-size:14px}.counter{gap:4px}.hours{font-size:13px}}
 
+.store{padding:4% 5%}
+.store strong{background:#e7f0e8;color:var(--green);padding:3px 10px;border-radius:8px}
+.store p,.phone{font-size:14px;margin:7px 0 0}
+.phone{border-top:1px dashed #d4dbd4;padding-top:10px}
+.phone small{display:inline-block}
+label{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:14px}
+input{width:20px;height:20px;accent-color:var(--green);margin:0;flex:none}
+.wait{text-align:center}
+progress{width:100%;accent-color:var(--green);height:12px}
+@media(max-width:360px){.store h2{font-size:16px}.big{font-size:36px}}
 </style></head>
 <body><main>
 <header><div class="brand"><div class="seal">拾<br>味</div><h1>拾味小馆</h1></div>
-<p>星禾广场 · 三楼 L308</p>
-<span id="status"></span>
+<p>星禾广场店</p>
+<span id="status">虚拟门店</span>
 <svg viewBox="0 0 245 200" aria-hidden="true">
 <defs>
 <pattern id="wood" width="8" height="69" patternUnits="userSpaceOnUse"><rect width="8" height="69" fill="#f1c88c"/><path d="M0 0V69" stroke="#744533" stroke-width="4"/></pattern>
@@ -73,266 +68,95 @@ h3{font-size:16px;margin:16px 0 9px}
 <g fill="#779373"><circle cx="30" cy="164" r="14"/><circle cx="14" cy="174" r="10"/><circle cx="45" cy="176" r="11"/></g><path d="M15 178H48L44 195H19Z" fill="#aa613e"/>
 </svg></header>
 <div class="hours">营业时间　11:00–14:00　/　17:00–21:00</div>
-<nav aria-label="服务"></nav><section id="panel">请使用手机或电脑浏览器打开此页，并启用 JavaScript。</section>
-<footer>社区设计 · 虚拟门店体验<br>仅作模拟，记录保存在此浏览器</footer></main>
-<div id="toast" role="status"></div>
+<section class="store">
+<div class="row"><h2>星禾广场 · 三楼 L308</h2><strong>3F</strong></div>
+<p>从中庭乘扶梯到三楼，右转直行约 30 米。</p>
+<div class="phone">门店电话　<b>000-0000-0308</b>　<small>虚拟号码，无法拨打</small></div>
+</section>
+<section id="panel" aria-live="polite">正在加载排号信息…</section>
+<footer>社区设计 · 模拟排号<br><span id="note">排队进度仅保存在当前浏览器</span></footer></main>
 <script>
-const key = 'shiwei-web-v1'
-const slots = ['11:30', '12:00', '12:30', '13:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30']
-const store = {
-  name: '拾味小馆',
-  location: '星禾广场 · 三楼 L308',
-  hours: '11:00–14:00 / 17:00–21:00'
-}
-function tableFor(party) {
-  if (party <= 2) return { label: '小桌', prefix: 'S', ahead: 3 }
-  if (party <= 4) return { label: '中桌', prefix: 'M', ahead: 2 }
-  return { label: '大桌', prefix: 'L', ahead: 1 }
-}
-function bookingTime(booking) {
-  return new Date(booking.date + 'T' + booking.slot + ':00').getTime()
-}
-function canCheckIn(booking, now) {
-  const offset = now - bookingTime(booking)
-  return offset >= -15 * 60000 && offset <= 15 * 60000
-}
-function dateText(date) {
-  return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
-    .map(n => String(n).padStart(2, '0')).join('-')
-}
-function availableSlots(date, now) {
-  return slots.filter(slot => bookingTime({ date, slot }) > now.getTime())
-}
-const model = ({
-  data: { editing: false, store, tables: [tableFor(2), tableFor(4), tableFor(8)], days: [], preferences: ["无偏好", "靠窗", "儿童椅", "安静区"], preference: "无偏好", table: tableFor(2), tab: 'queue', party: 2, date: '', today: '', maxDate: '', slots: [], slot: '', queue: null, booking: null },
-  onShow() {
-    const now = new Date()
-    const end = new Date(now)
-    end.setDate(end.getDate() + 7)
-    const today = dateText(now)
-    const maxDate = dateText(end)
-    const days = Array.from({ length: 8 }, (_, i) => {
-      const day = new Date(now)
-      day.setDate(day.getDate() + i)
-      return { value: dateText(day), label: ['今天', '明天', '后天'][i] || '周' + '日一二三四五六'[day.getDay()], short: (day.getMonth()+1) + '/' + day.getDate() }
-    })
-    const minutes = now.getHours()*60 + now.getMinutes()
-    const open = (minutes >= 660 && minutes < 840) || (minutes >= 1020 && minutes < 1260)
-    const date = this.data.date >= today && this.data.date <= maxDate ? this.data.date : today
-    const available = availableSlots(date, now)
-    const state = browserUI.getStorageSync(key) || {}
-    this.setData({
-      today, maxDate, date, days, open, slots: available,
-      editing: !!(this.data.editing && state.booking && bookingTime(state.booking) + 900000 >= now),
-      slot: date === this.data.date && available.includes(this.data.slot) ? this.data.slot : '',
-      queue: state.queue && state.queue.day === today
-        ? { table: tableFor(state.queue.party).label, ...state.queue } : null,
-      sequence: state.sequenceDay === today ? state.sequence : 0,
-      booking: state.booking && bookingTime(state.booking) + 15 * 60000 >= now ? state.booking : null
-    })
-  },
-  switchTab(e) {
-    this.onShow()
-    const tab = e.currentTarget.dataset.tab
-    if (this.data.editing) this.keepBooking()
-    this.setData({ tab })
-    if (tab === 'booking' && !this.data.booking && !this.data.slots.length) {
-      this.pickDay(this.data.days[1].value)
-    }
-    browserUI.pageScrollTo({ scrollTop: 0, duration: 0 })
-  },
-  changeParty(e) {
-    const party = this.data.party + Number(e.currentTarget.dataset.delta)
-    if (party >= 1 && party <= 8) this.setData({ party, table: tableFor(party) })
-  },
-  choosePreference(e) {
-    const preference = e.currentTarget.dataset.preference
-    if (this.data.preferences.includes(preference)) this.setData({ preference })
-  },
-  changeDate(e) {
-    this.pickDay(e.currentTarget.dataset.date)
-  },
-  pickDay(date) {
-    if (!this.data.days.some(day => day.value === date)) return
-    if (date < this.data.today || date > this.data.maxDate) return
-    this.setData({ date, slots: availableSlots(date, new Date()), slot: '' })
-  },
-  selectSlot(e) {
-    const slot = e.currentTarget.dataset.slot
-    this.onShow()
-    if (this.data.slots.includes(slot)) this.setData({ slot })
-  },
-  save(changes) {
-    const state = { queue: this.data.queue, booking: this.data.booking, sequenceDay: this.data.today, sequence: this.data.sequence, ...changes }
-    try {
-      browserUI.setStorageSync(key, state)
-      this.setData(changes)
-      return true
-    } catch (error) {
-      browserUI.showToast({ title: '保存失败，请重试', icon: 'none' })
-    }
-  },
-  newQueue() {
-    this.onShow()
-    if (this.data.queue && this.data.queue.seated) this.save({ queue: null })
-  },
-  join(simulate = false) {
-    this.onShow()
-    if (this.data.queue) return
-    if (!this.data.open && !simulate) {
-      browserUI.showToast({ title: '休息中，请预约其他时段', icon: 'none' })
-      return
-    }
-    const { today, party, table } = this.data
-    const sequence = (this.data.sequence || 0) + 1
-    this.save({ sequence, queue: {
-      day: today, number: table.prefix + String(sequence).padStart(3, '0'),
-      ahead: table.ahead, party, table: table.label
-    } })
-  },
-  advance() {
-    this.onShow()
-    const queue = this.data.queue
-    if (!queue || queue.ahead === 0) return
-    this.save({ queue: { ...queue, ahead: queue.ahead - 1 } })
-  },
-  seat() {
-    this.onShow()
-    const { queue } = this.data
-    if (!queue || queue.ahead !== 0 || queue.seated) return
-    this.save({ queue: { ...queue, seated: true } })
-  },
-  checkIn() {
-    this.onShow()
-    const { booking } = this.data
-    if (!booking || booking.checkedIn) return
-    if (!canCheckIn(booking, Date.now())) {
-      browserUI.showToast({ title: '请在预约前后15分钟签到', icon: 'none' })
-      return
-    }
-    this.save({ booking: { ...booking, checkedIn: true } })
-  },
-  editBooking() {
-    this.onShow()
-    const b = this.data.booking
-    if (!b || b.checkedIn) return
-    const date = availableSlots(b.date, new Date()).length ? b.date : this.data.days[1].value
-    this.pickDay(date)
-    this.setData({ editing: true, party: b.party, table: tableFor(b.party), preference: b.preference || '无偏好' })
-  },
-  keepBooking() {
-    this.setData({ editing: false, slot: '', preference: '无偏好' })
-  },
-  reserve() {
-    this.onShow()
-    const { date, slot, today, maxDate, booking, party } = this.data
-    if (booking && (!this.data.editing || booking.checkedIn)) return
-    if (!this.data.slots.includes(slot) || date < today || date > maxDate) {
-      browserUI.showToast({ title: '请选择有效的未来时段', icon: 'none' })
-      return
-    }
-    if (this.save({ booking: { date, slot, party, preference: this.data.preference } })) this.keepBooking()
-  },
-  cancel(e) {
-    const field = e.currentTarget.dataset.field
-    if (field !== 'queue' && field !== 'booking') return
-    const current = this.data[field]
-    if (!current || current.checkedIn || current.seated) return
-    browserUI.showModal({
-      title: field === 'queue' ? '取消排号？' : '取消预约？',
-      content: field === 'queue' ? current.number + ' 取消后需要重新排队。' : current.date + ' ' + current.slot + ' · ' + current.party + ' 人',
-      confirmText: '确认取消',
-      cancelText: '保留',
-      success: ({ confirm }) => {
-        if (!confirm || this.data[field] !== current) return
-        if (this.save({ [field]: null }) && field === 'booking') this.keepBooking()
-      }
-    })
+'use strict'
+const key = 'shiwei-l308-queue-v2'
+const tables = [
+  {label:'小桌', min:1, max:2, ahead:3},
+  {label:'中桌', min:3, max:4, ahead:2},
+  {label:'大桌', min:5, max:8, ahead:1}
+]
+const tableFor = n => tables.find(t => n >= t.min && n <= t.max)
+const today = () => new Date().toDateString()
+let memory = null, temporary = false
+function readQueue(){
+  let q = memory
+  if(!temporary){
+    try { q = JSON.parse(localStorage.getItem(key)) }
+    catch(e){ if(e instanceof SyntaxError) return null; temporary = true }
   }
-})
-
+  if(!q || q.day !== today() || !Number.isInteger(q.party) ||
+     !Number.isInteger(q.ahead) || q.ahead < 0 || !tableFor(q.party) ||
+     q.ahead > tableFor(q.party).ahead) return null
+  return q
+}
+function saveQueue(q){
+  memory = q
+  try {
+    if(q) localStorage.setItem(key, JSON.stringify(q))
+    else localStorage.removeItem(key)
+  } catch { temporary = true }
+}
 </script><script>
 'use strict'
-const $=s=>document.querySelector(s)
-let timer,memory,volatile=false
-const browserUI={
-  getStorageSync(k){
-    if(volatile)return memory
-    try{return JSON.parse(localStorage.getItem(k))}catch{volatile=true;return memory}
-  },
-  setStorageSync(k,value){
-    memory=value
-    try{localStorage.setItem(k,JSON.stringify(value))}catch{volatile=true}
-  },
-  pageScrollTo(){window.scrollTo(0,0)},
-  showModal(o){o.success({confirm:window.confirm(o.title+'\n'+o.content)})},
-  showToast({title}){clearTimeout(timer);$('#toast').textContent=title;timer=setTimeout(()=>$('#toast').textContent='',2800)}
-}
-model.setData=patch=>Object.assign(model.data,patch)
-const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
-function btn(name,text,cls='',attr='',disabled=false){
-  return '<button data-action="'+name+'" class="'+cls+'" '+attr+(disabled?' disabled':'')+'>'+text+'</button>'
-}
-const tab=(id,text,cls='')=>btn('switchTab',text,cls,'data-tab="'+id+'"')
-const choice=(action,key,value,label,active,cls='')=>btn(action,label,cls+(active?' chosen':''),'data-'+key+'="'+escapeHTML(value)+'" aria-pressed="'+active+'"')
+const panel = document.querySelector('#panel')
+let party = 2
 function render(){
-  const d=model.data,t=d.tab,q=d.queue,b=d.booking
-  const num=q?escapeHTML(q.number):'', when=b?escapeHTML(b.date+' '+b.slot):''
-  const progress=q?(q.seated?'已入座':q.ahead===0?'已叫号，请到前台':q.ahead===1?'仅剩 1 桌，请返回门店':'前方 '+Number(q.ahead)+' 桌'):'暂无排号'
-  $('#status').textContent=d.open?'营业中':'休息中'
-  $('nav').innerHTML=[['queue','排队取号'],['booking','预约订座'],['mine','我的']].map(([id,title])=>choice('switchTab','tab',id,title,id===t||(t==='staff'&&id==='mine'))).join('')
-  const count='<div class="row"><h2>就餐人数</h2><div class="counter">'+btn('changeParty','−','','data-delta="-1" aria-label="减少人数"',d.party<=1)+'<b>'+d.party+' 人</b>'+btn('changeParty','＋','','data-delta="1" aria-label="增加人数"',d.party>=8)+'</div></div>'
-  const staff=tab('staff','进入店员模拟','wide')
-  const cancel=field=>btn('cancel',field==='queue'?'取消排号':'取消预约','wide','data-field="'+field+'"')
-  let h=''
-  if(t==='queue'&&!q){
-    h=count+'<div class="line label"><span>桌型</span><span>前方等位</span><span>预计等待</span></div>'
-    h+=d.tables.map((v,i)=>choice('chooseTable','size',[2,4,6][i],'<strong>'+v.label+'<small>'+['1–2','3–4','5–8'][i]+' 人</small></strong><span>'+v.ahead+' 桌</span><span>约 '+v.ahead*8+' 分钟</span>',d.table.prefix===v.prefix,'line')).join('')
-    h+=d.open?btn('join','立即取号　'+d.table.label+' · '+d.party+' 人','primary'):tab('booking','休息中 · 去预约订座','primary')+btn('demo','休息时段模拟取号','wide')
-    h+='<p class="hint">取号后可进入店员模拟，体验叫号与入座。</p>'
-  }else if(t==='queue'){
-    h='<div class="ticket"><h2>'+progress+'</h2><div class="big">'+num+'</div>'+escapeHTML(q.table)+' · '+Number(q.party)+' 人'+(q.ahead?'<div class="detail">预计等待 '+Number(q.ahead)*8+' 分钟</div>':'')+'</div>'
-    h+=q.seated?btn('newQueue','重新选择人数','primary'):staff+cancel('queue')
-  }else if(t==='mine'){
-    h='<h2>我的到店安排</h2>'+tab('queue','排号　'+num+'<small>'+progress+'</small>','entry')+tab('booking','预约　'+when+'<small>'+(b?(b.checkedIn?'已签到':'待签到'):'暂无预约')+'</small>','entry')+staff
-  }else if(t==='staff'){
-    h='<h2>店员模拟</h2><p>'+num+' '+progress+'</p>'
-    if(q&&!q.seated)h+=btn('advance',q.ahead===1?'呼叫 '+num:'叫下一桌','primary','',!q.ahead)+btn('seat','确认入座','wide','',!!q.ahead)
-    if(b)h+='<div class="detail">'+when+' · '+Number(b.party)+' 人 · '+escapeHTML(b.preference)+' · '+(b.checkedIn?'已签到':'待签到')+'</div>'
-    h+=tab('queue','返回排号页','wide')
-  }else if(b&&!d.editing){
-    h='<div class="ticket"><h2>'+(b.checkedIn?'已签到':'预约已登记')+'</h2><div class="big">'+escapeHTML(b.slot)+'</div>'+escapeHTML(b.date)+' · '+Number(b.party)+' 人 · '+escapeHTML(b.preference)+'</div>'
-    if(!b.checkedIn)h+='<p class="hint">请在预约时间前后 15 分钟内签到</p>'+btn('checkIn','到店签到','primary')+'<div class="actions">'+btn('editBooking','更改预约','wide')+cancel('booking')+'</div>'
-  }else{
-    h=count+(d.editing?btn('keepBooking','保留原预约 · '+when,'wide'):'')
-    h+='<h3>到店日期</h3><div class="dates">'+d.days.map(day=>choice('changeDate','date',day.value,day.label+'<small>'+day.short+'</small>',d.date===day.value)).join('')+'</div>'
-    h+='<h3>到店时间 · '+d.date+'</h3>'
-    if(!d.slots.length)h+=btn('changeDate','今天已无可约时段，查看明天','wide','data-date="'+d.days[1].value+'"')
-    else h+='<div class="grid">'+d.slots.map(v=>choice('selectSlot','slot',v,v,d.slot===v)).join('')+'</div>'
-    h+='<h3>座位偏好</h3><div class="grid">'+d.preferences.map(v=>choice('choosePreference','preference',v,v,d.preference===v)).join('')+'</div>'
-    h+=btn('reserve',d.slot?(d.editing?'确认改约':'确认预约')+'　'+d.slot+' · '+d.party+' 人':'请选择到店时间','primary','',!d.slot)
+  const q = readQueue()
+  document.querySelector('#note').textContent = temporary ? '仅本次访问有效' : '排队进度仅保存在当前浏览器，当天有效'
+  if(q){
+    const t = tableFor(q.party)
+    panel.innerHTML = `<div class="wait"><h2>${t.label} · ${q.party} 人</h2>
+      <div class="big">${q.ahead ? '前方 '+q.ahead+' 桌' : '轮到您了'}</div>
+      <progress aria-label="排队进度" max="${t.ahead+1}" value="${t.ahead+1-q.ahead}"></progress>
+      <p>${q.ahead ? '预计等待 '+q.ahead*8+' 分钟' : '请到三楼 L308 前台入座'}</p>
+      <button id="next" class="primary">${q.ahead ? '模拟前方一桌入座' : '确认已入座'}</button>
+      <button id="cancel" class="wide">退出排队</button></div>`
+    return
   }
-  if(t==='booking'&&q&&!q.seated&&q.ahead<=1)h=tab('queue',num+' · '+progress,'alert')+h
-  $('#panel').innerHTML=h
-  const active=$('.dates .chosen')
-  if(active)active.parentNode.scrollLeft=active.offsetLeft-active.parentNode.offsetLeft-70
-  if(volatile)$('footer').textContent='虚拟门店体验 · 记录仅在本次访问有效'
+  panel.innerHTML = `<div class="row"><h2>就餐人数</h2><div class="counter">
+    <button id="minus" aria-label="减少人数" ${party===1?'disabled':''}>−</button><b>${party} 人</b>
+    <button id="plus" aria-label="增加人数" ${party===8?'disabled':''}>＋</button></div></div>
+    <div class="line label"><span>桌型</span><span>前方等位</span><span>预计等待</span></div>
+    ${tables.map(t=>`<button data-party="${t.min}" aria-pressed="${t===tableFor(party)}" class="line ${t===tableFor(party)?'chosen':''}"><strong>${t.label}<small>${t.min}–${t.max} 人</small></strong><span>${t.ahead} 桌</span><span>约 ${8*t.ahead} 分钟</span></button>`).join('')}
+    <label><input type="checkbox" id="location">我已确认门店在星禾广场三楼 L308</label>
+    <button class="primary" id="join" disabled>加入排队 · ${party} 人</button>`
 }
-document.addEventListener('click',e=>{
-  const target=e.target.closest('button')
-  if(!target||target.disabled)return
-  const a=target.dataset.action
-  if(a==='chooseTable'){
-    if(!target.classList.contains('chosen'))model.changeParty({currentTarget:{dataset:{delta:Number(target.dataset.size)-model.data.party}}})
-  }else if(a==='join'||a==='demo')model.join(a==='demo')
-  else if(['switchTab','changeParty','newQueue','advance','seat','checkIn','editBooking','keepBooking','reserve','cancel','changeDate','selectSlot','choosePreference'].includes(a))model[a]({currentTarget:target})
+panel.onchange = e => {
+  if(e.target.id==='location') document.querySelector('#join').disabled = !e.target.checked
+}
+panel.onclick = e => {
+  const b = e.target.closest('button')
+  if(!b || b.disabled) return
+  const q = readQueue()
+  if(q){
+    if(b.id==='next') saveQueue(q.ahead ? {...q,ahead:q.ahead-1} : null)
+    if(b.id==='cancel' && confirm('确定退出星禾广场店的排队吗？')) saveQueue(null)
+  } else if(b.id==='join' && document.querySelector('#location').checked){
+    saveQueue({party,day:today(),ahead:tableFor(party).ahead})
+  } else {
+    const checked = document.querySelector('#location')?.checked
+    if(b.id==='plus') party = Math.min(party+1,8)
+    if(b.id==='minus') party = Math.max(party-1,1)
+    if(b.dataset.party && !b.classList.contains('chosen')) party = Number(b.dataset.party)
+    render()
+    if(checked){
+      document.querySelector('#location').checked = true
+      document.querySelector('#join').disabled = false
+    }
+    return
+  }
   render()
-})
-function refresh(){model.onShow();render()}
-window.addEventListener('pageshow',refresh)
-window.addEventListener('storage',refresh)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
-setInterval(()=>{const old=JSON.stringify(model.data);model.onShow();if(old!==JSON.stringify(model.data))render()},30000)
-refresh()
-
+}
+window.addEventListener('storage', render)
+window.addEventListener('pageshow', render)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && document.querySelector('#next')) render()})
+render()
 </script></body></html>
