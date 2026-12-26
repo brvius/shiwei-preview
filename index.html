@@ -1,162 +1,234 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#123f35"><title>拾味小馆 · 在线排号</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#103f36"><title>拾味 · 商场叫号查询</title>
 <style>
 *{box-sizing:border-box}
-:root{--green:#144b3f;--paper:#f7f5ef;--orange:#ab4926;color:#223a32;background:#e6ede7;font:16px/1.5 system-ui,'PingFang SC',sans-serif}
-body{margin:0;background:radial-gradient(ellipse at top,#f9f5e9,transparent 70%);min-height:100vh}
-main{max-width:540px;margin:auto;background:var(--paper);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
-header{height:clamp(155px,39vw,196px);position:relative;overflow:hidden;background:linear-gradient(120deg,#103c33,#225746);color:white;padding:clamp(22px,6vw,36px) 5%}
-header svg{position:absolute;right:-1%;bottom:0;width:51%;max-height:100%;pointer-events:none}
-.brand,.row,.counter{display:flex;align-items:center;gap:10px}
-.seal{font:700 14px/1.08 serif;border:1px solid #f8d391;color:#f8d391;padding:3px;border-radius:5px;transform:rotate(-5deg)}
-h1{font:700 clamp(25px,7vw,35px) 'Songti SC',serif;letter-spacing:.07em;margin:0}
-header p{font-size:14px;margin:10px 0;color:#fff3d6}
-#status{font-size:13px;background:#ffedbb24;border-radius:18px;padding:4px 12px;color:#ffdfa5}
-.hours{background:#eee9dc;text-align:center;font-size:14px;padding:9px 0;color:#525b50}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;background:#f0f3ef;min-height:44px;padding:8px;touch-action:manipulation}
-button:disabled{opacity:.48;cursor:default}
-button:active:not(:disabled){filter:brightness(.9)}
-section{background:white;margin:14px 4% 0;border-radius:20px;padding:5%;box-shadow:0 4px 18px #27443308}
-.row{justify-content:space-between}
-h2{font-size:18px;margin:0}
-.counter button{width:44px;font-size:22px;padding:0}
-.counter b{min-width:44px;text-align:center}
-.line{display:grid;grid-template-columns:1fr 1fr 1.2fr;align-items:center;text-align:center;width:100%;padding:10px 4%;margin:4px 0;border-radius:12px;background:white}
-.line>:first-child{text-align:left}.line>:last-child{text-align:right}
-small,.label,footer,.hint{color:#65736a;font-size:14px}
-small{display:block;font-size:13px;font-weight:400}
-.label{margin:9px 0 0;padding-bottom:4px}
-.chosen{background:#fff3e1;box-shadow:inset 0 0 0 1.5px #d59a5e;color:#90401e;font-weight:650}
-.primary,.wide{width:100%;margin-top:14px}
-.primary{background:var(--green);color:white;font-weight:bold;min-height:52px;font-size:17px}
-.hint{text-align:center;margin:14px 0 0}
-footer{text-align:center;line-height:1.8;font-size:13px;padding:20px}
-.big{font-size:48px;color:var(--green);font-weight:bold;letter-spacing:.04em}
-@media(min-width:600px){body{padding:28px 0}main{min-height:0;border-radius:24px;overflow:hidden;box-shadow:0 16px 64px #1a42331a}}
-@media(max-width:360px){.line{font-size:14px}.counter{gap:4px}.hours{font-size:13px}}
-
-.store{padding:4% 5%}
-.store strong{background:#e7f0e8;color:var(--green);padding:3px 10px;border-radius:8px}
-.store p,.phone{font-size:14px;margin:7px 0 0}
-.phone{border-top:1px dashed #d4dbd4;padding-top:10px}
-.phone small{display:inline-block}
-label{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:14px}
-input{width:20px;height:20px;accent-color:var(--green);margin:0;flex:none}
-.wait{text-align:center}
-progress{width:100%;accent-color:var(--green);height:12px}
-@media(max-width:360px){.store h2{font-size:16px}.big{font-size:36px}}
+:root{--g:#10604e;--line:#e4eae7;color:#18342e;background:#e2ebe6;font:16px/1.5 system-ui,"PingFang SC",sans-serif}
+body,p,h1,h2{margin:0}
+main{max-width:560px;background:#f5f7f5;margin:auto;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit;border:none;border-radius:10px;min-height:44px;padding:8px 12px}
+button{background:#edf4ef;cursor:pointer;color:var(--g);font-size:14px;font-weight:600}
+button:active{filter:brightness(.94)}button:disabled{opacity:.45}
+header{padding:18px 21px 26px;color:white;background:radial-gradient(circle at 96% 125%,transparent 80px,#ffffff14 81px 82px,transparent 83px 110px,#ffffff14 111px 112px,transparent 113px),linear-gradient(115deg,#103f36,#176a53)}
+header .row{font-size:14px;color:#ffdfa6;letter-spacing:1px}
+header button{background:#ffffff16;color:white;font-weight:400}
+h1{font-size:clamp(23px,6.6vw,30px);margin:12px 0 3px}
+header p{font-size:14px;color:#d4eae2}
+.row,.actions,nav,.store,aside{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.filter{padding:15px 16px 0;background:white;position:sticky;top:0;border-bottom:1px solid var(--line)}
+input,select{background:#f3f6f4;width:100%;border:1px solid var(--line);outline-color:var(--g)}
+nav{gap:0;margin-top:8px}
+nav button{flex:1;padding:0;background:none;color:#5c6b65;border-radius:0;border-bottom:3px solid transparent}
+nav [aria-pressed=true]{border-color:var(--g);color:var(--g)}
+small,footer,.notice,section p,form p{font-size:13px;color:#63746e;font-weight:400}
+nav small{color:inherit;font-size:12px}
+.bar,.top{padding:0 16px}
+.bar button,.top button,#phone{background:none;padding:0;white-space:nowrap}
+.store{background:white;border-radius:0;width:100%;text-align:left;padding:17px 16px;border-bottom:1px solid var(--line);color:inherit;font-weight:400;gap:13px}
+.stamp{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:#913f34;color:#fff6dd;font:700 18px serif;letter-spacing:1px}
+.c1{background:#946220}.c2{background:#315273}.c3{background:#855473}.c4{background:#2d6657}
+.info{flex:1;min-width:0}
+.info b{font-size:17px}
+.info small,.calls,strong,aside small,#phone small{display:block;margin-top:3px}
+.calls{color:var(--g);font-size:14px}
+strong,.mine,#error{color:#a04b19}
+.arrow{font-size:23px;color:#82928a}
+.top{padding-block:10px}
+section,aside{margin:0 12px 12px;padding:17px;background:white;border-radius:15px}
+section p{margin-top:12px}
+aside{justify-content:flex-start;background:#fff1da;font-size:14px}
+aside span{font-size:34px}
+.notice,footer,.empty{text-align:center;padding:6px 14px 18px}
+.num{font-size:40px;font-weight:700;color:var(--g);margin:7px 0;font-variant-numeric:tabular-nums}
+.mine{background:#fff5e6;padding:10px;border-radius:8px;font-size:15px}
+.actions{margin-top:15px}.actions button{flex:1;padding-inline:4px}
+.primary{background:var(--g);color:white}.outline{border:1px dashed #709e8e;background:#f6fbf8}
+dialog{border:0;border-radius:20px;padding:25px;width:min(90%,390px);color:inherit}
+dialog::backdrop{background:#09221e66}
+form{text-align:center}h2{font-size:21px}form p,select,.full,.empty button{margin:14px 0}
+form input{text-align:center;font-size:22px}
+@media(max-width:370px){.row{gap:6px}.stamp{width:37px;height:40px;font-size:15px}.info b{font-size:15px}#phone,.bar small{font-size:12px}.store{gap:8px;padding:13px 10px}section{padding:13px}.calls{font-size:12px}}
 </style></head>
-<body><main>
-<header><div class="brand"><div class="seal">拾<br>味</div><h1>拾味小馆</h1></div>
-<p>星禾广场店</p>
-<span id="status">虚拟门店</span>
-<svg viewBox="0 0 245 200" aria-hidden="true">
-<defs>
-<pattern id="wood" width="8" height="69" patternUnits="userSpaceOnUse"><rect width="8" height="69" fill="#f1c88c"/><path d="M0 0V69" stroke="#744533" stroke-width="4"/></pattern>
-<pattern id="tile" width="13" height="40" patternUnits="userSpaceOnUse"><rect width="13" height="40" fill="#41695d"/><path d="M6 0L0 40M9 0L3 40" stroke="#aac0a2" stroke-width="1.3"/></pattern>
-<g id="lantern"><path d="M0 -24V-14M0 15V28" stroke="#f8d08b" stroke-width="2"/><rect x="-7" y="-17" width="14" height="34" fill="#b05c38"/><ellipse rx="12" ry="15" fill="#f29259"/><ellipse rx="6" ry="15" fill="none" stroke="#ffcf85"/><path d="M-4 18H4" stroke="#ffcf85" stroke-width="3"/></g>
-</defs>
-<circle cx="172" cy="57" r="42" fill="#f6d997"/>
-<path d="M0 130Q22 103 42 110T92 85T148 81T210 51L245 32V200H0" fill="#396759"/>
-<path d="M0 161L64 109L88 116L120 90L150 118L245 66V200H0" fill="#204e44"/>
-<g stroke="#162f2a" stroke-width="3"><path d="M53 191V92H233V191Z" fill="#a46040"/><path d="M62 122H223V186H62Z" fill="url(#wood)"/><path d="M55 158H231M101 111V189M183 111V189" stroke-width="6"/><path d="M113 189V122H171V189" fill="#432f28"/>
-<path d="M27 96Q44 98 74 58H211Q235 94 259 96Z" fill="url(#tile)"/><path d="M28 96H258V105H28Z" fill="#92583d"/><path d="M62 56H221" stroke="#d3b380" stroke-linecap="round" stroke-width="6"/><rect x="101" y="81" width="84" height="29" fill="#183e35" stroke="#e5b472" stroke-width="2"/>
-<path d="M102 118H184V147H102Z" fill="#bb5234"/><path d="M129 147V123M156 147V123"/>
-<path d="M41 189H240M30 195H245" stroke="#ba9a71" stroke-width="5"/></g>
-<text x="143" y="101" text-anchor="middle" fill="#ffdfa2" font-size="14" font-family="serif" letter-spacing="3">拾味小馆</text>
-<use href="#lantern" x="59" y="129"/><use href="#lantern" x="224" y="129"/>
-<g fill="#779373"><circle cx="30" cy="164" r="14"/><circle cx="14" cy="174" r="10"/><circle cx="45" cy="176" r="11"/></g><path d="M15 178H48L44 195H19Z" fill="#aa613e"/>
-</svg></header>
-<div class="hours">营业时间　11:00–14:00　/　17:00–21:00</div>
-<section class="store">
-<div class="row"><h2>星禾广场 · 三楼 L308</h2><strong>3F</strong></div>
-<p>从中庭乘扶梯到三楼，右转直行约 30 米。</p>
-<div class="phone">门店电话　<b>000-0000-0308</b>　<small>虚拟号码，无法拨打</small></div>
-</section>
-<section id="panel" aria-live="polite">正在加载排号信息…</section>
-<footer>社区设计 · 模拟排号<br><span id="note">排队进度仅保存在当前浏览器</span></footer></main>
+<body><main id="app">正在加载门店…</main>
+<dialog id="modal"><form id="form" novalidate></form></dialog>
 <script>
 'use strict'
-const key = 'shiwei-l308-queue-v2'
-const tables = [
-  {label:'小桌', min:1, max:2, ahead:3},
-  {label:'中桌', min:3, max:4, ahead:2},
-  {label:'大桌', min:5, max:8, ahead:1}
-]
-const tableFor = n => tables.find(t => n >= t.min && n <= t.max)
-const today = () => new Date().toDateString()
-let memory = null, temporary = false
-function readQueue(){
-  let q = memory
-  if(!temporary){
-    try { q = JSON.parse(localStorage.getItem(key)) }
-    catch(e){ if(e instanceof SyntaxError) return null; temporary = true }
-  }
-  if(!q || q.day !== today() || !Number.isInteger(q.party) ||
-     !Number.isInteger(q.ahead) || q.ahead < 0 || !tableFor(q.party) ||
-     q.ahead > tableFor(q.party).ahead) return null
-  return q
+const malls=['广州白鹅潭万象城','星禾广场']
+const stores=[]
+function add(name,place,food,drink,first,current,offer='',mall=0){
+  const id=stores.length
+  const single=drink||food==='烘焙'
+  const lanes= (single?['取餐号']:['小桌','中桌','大桌']).map((label,i)=>({
+    label,prefix:single?'':'ABC'[i],start:single?first:1,
+    initial:current===null?null:Math.max(1,current-i*7),key:id+'-'+i
+  }))
+  stores.push({id,name,place,food,mall,category:drink?'饮品':'餐厅',lanes,offer,
+    phone:'000-0000-'+String(mall?308:1000+id).padStart(4,'0')})
 }
-function saveQueue(q){
-  memory = q
-  try {
-    if(q) localStorage.setItem(key, JSON.stringify(q))
-    else localStorage.removeItem(key)
-  } catch { temporary = true }
+add('茶颜悦色','B1-27','茶饮',true,268,null,'幽兰拿铁 · 每人限购 2 杯')
+add('古德墨柠','B1-31','茶饮',true,101,null)
+add('OKEY BAKER','B1-09','烘焙',false,201,null)
+add('喜茶蛋糕实验室','B1','茶饮 · 烘焙',true,314,null)
+const dining={
+ 粤菜:'榕荫茶楼 珠水人家 南园小厨 荔枝湾记 双喜烧味 西关雅座 岭南蒸坊 粤小鲜',
+ 川菜:'川味人家 竹里鱼馆 椒香里 蓉城小馆 蜀香阁 青花椒小厨',
+ 火锅:'山城红锅 潮汕牛肉坊 菌汤记 椰林鸡煲 铜锅里 麻辣码头',
+ 日料:'松月日料 海町寿司 渔火食堂 小松屋 春野拉面',
+ 湘菜:'湘南菜馆 辣椒小院 长沙灶台 洞庭鱼头',
+ 西餐:'橄榄树 海岸牛排 那不勒斯小屋 松露意面 石窑披萨 晴日厨房',
+ 江浙菜:'桂雨楼 湖畔人家 小桥私厨 苏巷面馆',
+ 东南亚菜:'香茅小院 南洋厨房 曼谷街角 越南米粉',
+ 小吃:'鲜虾云吞 老街肠粉 金牌煎饺 陈记牛杂 西北凉皮 糯米工坊',
+ 烧烤:'炭火小院 北疆烤肉 韩式烤盘 夜市串屋',
+ 面食:'秦川面馆 山西刀削面 兰亭牛肉面 丰收饺子铺 一碗阳春',
+ 甜品:'糖水铺 芝麻糊坊 芋见甜品 雪山冰室',
+ 茶饮:'云间茶社 青柚茶坊 四季乌龙 山茶小屋 竹露鲜茶 橙花茶室',
+ 咖啡:'浅焙工房 日光咖啡 深巷咖啡 码头咖啡 晨雾咖啡',
+ 果汁:'鲜榨果园 西柚站 芒果小岛 果蔬实验室'
+}
+for(const [food,names] of Object.entries(dining))for(const name of names.split(' ')){
+  const i=stores.length,drink=['茶饮','咖啡','果汁'].includes(food)
+  add(name,'L'+(i%5+1)+String(Math.floor(i/5)+1).padStart(2,'0'),food,drink,1,i%9?20+i:null)
+}
+add('拾味小馆','L308','粤菜',false,1,23,'今日推荐 · 豉油鸡配丝苗米饭',1)
+const today=()=>new Date().toDateString()
+let day=today(), volatile=false
+const cache=new Map()
+function read(k,fallback){
+  const key='shiwei-board:'+k
+  let s=cache.get(key)
+  if(!volatile)try{s=localStorage.getItem(key)}catch{volatile=true}
+  try{
+    const v=JSON.parse(s)
+    if(v?.day===today() && (v.n===null||Number.isInteger(v.n)&&v.n>=1&&v.n<=9999))return v.n
+  }catch{}
+  return fallback
+}
+function write(k,n){
+  const key='shiwei-board:'+k,s=JSON.stringify({day:today(),n})
+  cache.set(key,s)
+  try{localStorage.setItem(key,s)}catch{volatile=true}
+}
+const current=l=>read('call'+l.key,l.initial)
+const mine=l=>read('mine'+l.key,null)
+const paused=l=>read('pause'+l.key,null)===1
+const number=(l,n)=>n===null?'—':l.prefix+String(n).padStart(3,'0')
+function progress(l){
+  const n=mine(l),c=current(l)
+  if(n===null)return ''
+  if(c===null)return '尚未开叫 · 首号 '+number(l,l.start)
+  if(n<c)return '已过号，请到前台确认'
+  if(n===c)return '轮到你了，请到店确认'
+  return (paused(l)?'暂停中 · ':'')+'相差 '+(n-c)+' 号'+(n-c<=2?'，请返回门店':'')
 }
 </script><script>
 'use strict'
-const panel = document.querySelector('#panel')
-let party = 2
+const $=q=>document.querySelector(q), app=$('#app'), modal=$('#modal'), form=$('#form')
+let mall=0,category='全部',query='',scrollYBefore=0,shop=null,staff=false,edit=null
+const icon=s=>`<span class="stamp c${s.id%5}">${s.name.slice(0,2)}</span>`
+const state=l=>paused(l)?'已暂停':current(l)===null?'未开市':'叫号中'
+const saved=s=>s.lanes.some(l=>mine(l)!==null)
+function list(){
+  const pool=stores.filter(s=>s.mall===mall)
+  const matches=pool.filter(s=>query.trim().toLowerCase().split(/\s+/).every(t=>
+    [s.name,s.place,s.food,s.category,s.place.startsWith('L')?s.place[1]+'F '+'一二三四五'[+s.place[1]-1]+'楼':'负一楼'].join(' ').toLowerCase().includes(t)))
+  const filter=(s,k)=>k==='全部'||s.category===k||(k==='我的'&&saved(s))
+  $('#tabs').innerHTML=['全部','餐厅','饮品','我的'].map(k=>`<button data-tab="${k}" aria-pressed="${category===k}">${k} <small>${matches.filter(s=>filter(s,k)).length}</small></button>`).join('')
+  const rows=matches.filter(s=>filter(s,category))
+  $('#results').innerHTML=rows.map(s=>`<button class="store" data-shop="${s.id}">${icon(s)}
+   <span class="info"><b>${s.name}</b><small>${s.place} · ${s.food} · ${s.category}</small>
+   <span class="calls">${s.lanes.map(l=>l.label+' '+(state(l)==='叫号中'?number(l,current(l)):state(l))).join('　')}</span>
+   ${s.lanes.filter(l=>mine(l)!==null).map(l=>`<strong>我的 ${number(l,mine(l))} · ${progress(l)}</strong>`).join('')}</span><span class="arrow">›</span></button>`).join('')||
+   '<p class="empty">'+(category==='我的'&&!query?'还没有记录。选择门店后录入现场号码。':'没有匹配的门店。')+'<br><button id="clear">查看全部门店</button></p>'
+}
 function render(){
-  const q = readQueue()
-  document.querySelector('#note').textContent = temporary ? '仅本次访问有效' : '排队进度仅保存在当前浏览器，当天有效'
-  if(q){
-    const t = tableFor(q.party)
-    panel.innerHTML = `<div class="wait"><h2>${t.label} · ${q.party} 人</h2>
-      <div class="big">${q.ahead ? '前方 '+q.ahead+' 桌' : '轮到您了'}</div>
-      <progress aria-label="排队进度" max="${t.ahead+1}" value="${t.ahead+1-q.ahead}"></progress>
-      <p>${q.ahead ? '预计等待 '+q.ahead*8+' 分钟' : '请到三楼 L308 前台入座'}</p>
-      <button id="next" class="primary">${q.ahead ? '模拟前方一桌入座' : '确认已入座'}</button>
-      <button id="cancel" class="wide">退出排队</button></div>`
+  day=today()
+  if(shop)return detail()
+  const pool=stores.filter(s=>s.mall===mall)
+  app.innerHTML=`<header><div class="row"><span>拾味　/　叫号查询</span><button id="mall">切换商场 ⇄</button></div>
+  <h1>${malls[mall]}</h1><p>${pool.length} 家门店 · 仅展示本商场　${mall?'虚拟场景':'课程模拟'}</p></header>
+  <div class="filter"><input type="search" id="search" aria-label="搜索门店" placeholder="搜索店名、菜系或楼层" maxlength="50"><nav id="tabs"></nav></div>
+  <div class="row bar"><small>门店与叫号为课程模拟</small><button id="staff">商家入口 ›</button></div><div id="results"></div>`
+  $('#search').value=query
+  $('#search').oninput=e=>{query=e.target.value;list();window.scrollTo(0,0)}
+  list()
+}
+function laneCard(l,i){
+  const c=current(l),n=mine(l)
+  return `<section><div class="row"><b>${l.label}${l.prefix?' · '+['1–2 人','3–4 人','5–8 人'][i]:''}</b><small>${state(l)}</small></div>
+  <div class="num"><small>当前叫号</small> ${number(l,c)}</div>
+  ${c===null?'<small>首个叫号为 '+number(l,l.start)+'</small>':''}
+  ${n===null?'':`<p class="mine">我的号码　${number(l,n)}<br>${progress(l)}</p>`}
+  <div class="actions">${staff?
+    `<button data-set="${i}">校正号码</button><button data-pause="${i}">${paused(l)?'继续':'暂停'}</button><button class="primary" data-next="${i}" ${paused(l)||c===9999?'disabled':''}>${c===null?'开始叫号':'下一号'}</button>`:
+    `<button class="outline" data-entry="${i}">${n===null?'录入我的现场号码':'修改号码'}</button>${n===null?'':`<button data-remove="${i}">移除记录</button>`}`}</div></section>`
+}
+function detail(){
+  const s=shop
+  app.innerHTML=`<div class="row top"><button id="back">‹ 门店列表</button><b>${staff?'商家演示':'当前叫号'}</b><button id="switch">${staff?'顾客视图':'商家入口'}</button></div>
+  <section><div class="row">${icon(s)}<div class="info"><b>${s.name}</b><small>${s.place} · ${s.food}</small></div><button id="phone">${s.phone}<small>虚拟电话</small></button></div>
+  <p>位置　${malls[mall]} · ${s.place}${s.mall?'<br>中庭扶梯上三楼，右转约 30 米<br>11:00–14:00 / 17:00–21:00':''}</p></section>
+  ${s.offer?`<aside><span>${s.mall?'🍚':'🧋'}</span><div><b>${s.offer}</b><small>推广示例 · 请留意现场叫号</small></div></aside>`:''}
+  <div class="notice">${staff?'模拟操作仅影响此浏览器，可切换顾客视图查看。':'课程模拟 · 号码由门店现场发放，录入后可查看进度。'}</div>
+  ${s.lanes.map(laneCard).join('')}
+  <footer>请以门店屏幕和广播为准，过号请联系前台。<br>号差不代表等待桌数。${volatile?'本次访问有效。':'记录仅在此浏览器当天有效。'}</footer>`
+}
+function popup(title,content,action=''){
+  form.innerHTML=`<h2>${title}</h2>${content}<p id="error" role="alert"></p><div class="actions"><button type="button" id="close">${action?'取消':'关闭'}</button>${action?'<button class="primary" type="submit">'+action+'</button>':''}</div>`
+  modal.showModal()
+  $('#close').onclick=()=>modal.close()
+  form.querySelector('input')?.focus()
+}
+function login(){
+  edit={type:'login'}
+  popup('商家演示登录','<p>仅用于本机模拟。演示码为 3080。</p><input id="value" inputmode="numeric" autocomplete="off" aria-label="演示码" placeholder="输入演示码">','进入')
+}
+function choose(s){scrollYBefore=window.scrollY;shop=s;render();window.scrollTo(0,0)}
+form.onsubmit=e=>{
+  e.preventDefault()
+  if(!edit||!$('#value'))return
+  const raw=$('#value').value.trim().toUpperCase()
+  if(edit.type==='login'){
+    if(raw!=='3080')return $('#error').textContent='演示码不正确'
+    modal.close();staff=true
+    if(!shop){
+      popup('选择演示门店','<select aria-label="选择门店" id="pick">'+stores.filter(s=>s.mall===mall).map(s=>`<option value="${s.id}">${s.place} · ${s.name}</option>`).join('')+'</select><button type="button" class="primary full" id="manage">管理叫号</button>')
+      $('#manage').onclick=()=>{const s=stores[$('#pick').value];modal.close();staff=true;choose(s)}
+      staff=false
+    }else render()
     return
   }
-  panel.innerHTML = `<div class="row"><h2>就餐人数</h2><div class="counter">
-    <button id="minus" aria-label="减少人数" ${party===1?'disabled':''}>−</button><b>${party} 人</b>
-    <button id="plus" aria-label="增加人数" ${party===8?'disabled':''}>＋</button></div></div>
-    <div class="line label"><span>桌型</span><span>前方等位</span><span>预计等待</span></div>
-    ${tables.map(t=>`<button data-party="${t.min}" aria-pressed="${t===tableFor(party)}" class="line ${t===tableFor(party)?'chosen':''}"><strong>${t.label}<small>${t.min}–${t.max} 人</small></strong><span>${t.ahead} 桌</span><span>约 ${8*t.ahead} 分钟</span></button>`).join('')}
-    <label><input type="checkbox" id="location">我已确认门店在星禾广场三楼 L308</label>
-    <button class="primary" id="join" disabled>加入排队 · ${party} 人</button>`
+  const {l,type}=edit
+  const digits=l.prefix&&raw.startsWith(l.prefix)?raw.slice(1):raw
+  if(!/^\d{1,4}$/.test(digits)||Number(digits)<l.start)return $('#error').textContent='请输入 '+number(l,l.start)+' 至 '+number(l,9999)+' 的号码'
+  write(type+l.key,Number(digits));modal.close();render()
 }
-panel.onchange = e => {
-  if(e.target.id==='location') document.querySelector('#join').disabled = !e.target.checked
-}
-panel.onclick = e => {
-  const b = e.target.closest('button')
-  if(!b || b.disabled) return
-  const q = readQueue()
-  if(q){
-    if(b.id==='next') saveQueue(q.ahead ? {...q,ahead:q.ahead-1} : null)
-    if(b.id==='cancel' && confirm('确定退出星禾广场店的排队吗？')) saveQueue(null)
-  } else if(b.id==='join' && document.querySelector('#location').checked){
-    saveQueue({party,day:today(),ahead:tableFor(party).ahead})
-  } else {
-    const checked = document.querySelector('#location')?.checked
-    if(b.id==='plus') party = Math.min(party+1,8)
-    if(b.id==='minus') party = Math.max(party-1,1)
-    if(b.dataset.party && !b.classList.contains('chosen')) party = Number(b.dataset.party)
-    render()
-    if(checked){
-      document.querySelector('#location').checked = true
-      document.querySelector('#join').disabled = false
-    }
-    return
+app.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b||b.disabled)return
+  const d=b.dataset
+  if(d.tab){category=d.tab;list();window.scrollTo(0,0);return}
+  if(d.shop!==undefined)return choose(stores[d.shop])
+  if(b.id==='mall'||b.id==='clear'){
+    if(b.id==='mall')mall=1-mall
+    category='全部';query='';render();window.scrollTo(0,0);return
   }
+  if(b.id==='back'){shop=null;staff=false;render();window.scrollTo(0,scrollYBefore);return}
+  if(b.id==='staff'||b.id==='switch'&&!staff)return login()
+  if(b.id==='switch'){staff=false;render();return}
+  if(b.id==='phone'){edit=null;return popup('门店电话','<p>'+shop.name+' · '+shop.phone+'</p><p>这是虚拟号码，无法拨打。</p>')}
+  const l=shop?.lanes[d.entry??d.remove??d.next??d.pause??d.set]
+  if(!l)return
+  if(d.entry!==undefined||staff&&d.set!==undefined){
+    const guest=d.entry!==undefined
+    edit={l,type:guest?'mine':'call'}
+    return popup(guest?'录入我的号':'校正当前叫号',`<p>${shop.name} · ${shop.place} · ${l.label}</p><input id="value" aria-label="号码" inputmode="numeric" autocomplete="off" placeholder="例如 ${number(l,(current(l)??l.start))}" value="${(guest?mine(l):current(l))??''}">`,'保存')
+  }
+  if(d.remove!==undefined&&confirm('只移除此设备上的号码记录，现场排队不受影响。'))write('mine'+l.key,null)
+  if(staff&&d.pause!==undefined)write('pause'+l.key,paused(l)?null:1)
+  if(staff&&d.next!==undefined&&!paused(l)&&current(l)!==9999)write('call'+l.key,current(l)===null?l.start:current(l)+1)
   render()
 }
-window.addEventListener('storage', render)
-window.addEventListener('pageshow', render)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden && document.querySelector('#next')) render()})
+window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('shiwei-board:'))shop?detail():list()})
+setInterval(()=>{if(day!==today()){modal.close();render()}},15000)
 render()
 </script></body></html>
